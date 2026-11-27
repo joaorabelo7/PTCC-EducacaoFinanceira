@@ -1,0 +1,15 @@
+# =====================================================================
+# Proteções do AFDE para Apache 2.4
+# Só funciona se o Apache permitir .htaccess (AllowOverride All) — veja
+# deploy/apache-afde.conf, que também aplica estas regras diretamente.
+# =====================================================================
+
+Options -Indexes
+
+# .env, dumps SQL, documentação interna, código Python, executáveis, locks...
+<FilesMatch "(^\.|\.(env|sql|md|zip|exe|bat|py|pyc|lock|log|ini|sh|example)$|^(composer|package|package-lock)\.json$)">
+    Require all denied
+</FilesMatch>
+
+# Pastas que nunca devem ser servidas pelo navegador
+RedirectMatch 404 ^(.*/)?(\.git|node_modules|vendor|_loop|venv|__pycache__|temp)(/|$)

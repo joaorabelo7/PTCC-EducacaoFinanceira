@@ -1,0 +1,16 @@
+[Unit]
+Description=AFDE - Analisador de extrato (Flask/Gemini) em 127.0.0.1:5000
+After=network.target mariadb.service mysql.service
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__APP_DIR__/analise-de-extrato
+Environment=PYTHONUNBUFFERED=1
+Environment=EXTRATO_PORT=5000
+ExecStart=__VENV__/bin/gunicorn --workers 2 --timeout 180 --bind 127.0.0.1:5000 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

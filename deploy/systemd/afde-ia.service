@@ -1,0 +1,16 @@
+[Unit]
+Description=AFDE - Chatbot suporte-ia (Flask/Gemini) em 127.0.0.1:5002
+After=network.target mariadb.service mysql.service
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__APP_DIR__/suporte-ia
+Environment=PYTHONUNBUFFERED=1
+Environment=IA_PORT=5002
+ExecStart=__VENV__/bin/gunicorn --workers 2 --timeout 180 --bind 127.0.0.1:5002 app_md:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=AFDE - API admin (Flask) em 127.0.0.1:5001
+After=network.target mariadb.service mysql.service
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__APP_DIR__/api
+Environment=PYTHONUNBUFFERED=1
+Environment=ADMIN_API_PORT=5001
+ExecStart=__VENV__/bin/gunicorn --workers 2 --timeout 180 --bind 127.0.0.1:5001 admin_api:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

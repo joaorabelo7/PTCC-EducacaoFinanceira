@@ -1,0 +1,1601 @@
+/* =========================================================
+   NAVBAR
+   Tema escuro = padrão
+   Tema claro = html.claro
+   ========================================================= */
+
+
+/* =========================================================
+   VARIÁVEIS — TEMA ESCURO
+   ========================================================= */
+
+:root {
+
+    --nav-bg:
+        rgba(10, 37, 64, 0.78);
+
+    --nav-border:
+        rgba(255, 255, 255, 0.08);
+
+    --nav-shadow:
+        rgba(0, 0, 0, 0.20);
+
+    --nav-text:
+        rgba(255, 255, 255, 0.92);
+
+    --nav-text-hover:
+        #16E28A;
+
+    --nav-green:
+        #16E28A;
+
+    --nav-green-dark:
+        #0DB873;
+
+    --nav-button-text:
+        #06150F;
+
+    --nav-secondary-bg:
+        rgba(255, 255, 255, 0.08);
+
+    --nav-secondary-border:
+        rgba(255, 255, 255, 0.12);
+
+    --nav-secondary-hover:
+        rgba(255, 255, 255, 0.15);
+
+
+    /* Dropdown */
+
+    --dropdown-bg:
+        rgba(10, 37, 64, 0.97);
+
+    --dropdown-border:
+        rgba(255, 255, 255, 0.10);
+
+    --dropdown-text:
+        rgba(255, 255, 255, 0.92);
+
+    --dropdown-muted:
+        rgba(255, 255, 255, 0.60);
+
+    --dropdown-hover:
+        rgba(22, 226, 138, 0.10);
+
+    --dropdown-hover-text:
+        #16E28A;
+
+    --dropdown-divider:
+        rgba(255, 255, 255, 0.10);
+
+    --dropdown-logout:
+        #FF6B81;
+
+    --dropdown-logout-hover:
+        rgba(255, 71, 87, 0.10);
+
+
+    /* Avatar */
+
+    --avatar-bg:
+        linear-gradient(
+            135deg,
+            #4CAF50,
+            #2E7D32
+        );
+
+    --avatar-text:
+        #FFFFFF;
+}
+
+
+/* =========================================================
+   VARIÁVEIS — TEMA CLARO
+   ========================================================= */
+
+html.claro {
+
+    --nav-bg:
+        rgba(7, 24, 43, 0.94);
+
+    --nav-border:
+        rgba(255, 255, 255, 0.10);
+
+    --nav-shadow:
+        rgba(5, 15, 28, 0.28);
+
+    --nav-text:
+        rgba(255, 255, 255, 0.92);
+
+    --nav-text-hover:
+        #16E28A;
+
+    --nav-green:
+        #16E28A;
+
+    --nav-green-dark:
+        #0DB873;
+
+    --nav-button-text:
+        #06150F;
+
+    --nav-secondary-bg:
+        rgba(255, 255, 255, 0.08);
+
+    --nav-secondary-border:
+        rgba(255, 255, 255, 0.12);
+
+    --nav-secondary-hover:
+        rgba(255, 255, 255, 0.15);
+
+
+    /* Dropdown claro */
+
+    --dropdown-bg:
+        rgba(7, 24, 43, 0.98);
+
+    --dropdown-border:
+        rgba(255, 255, 255, 0.10);
+
+    --dropdown-text:
+        rgba(255, 255, 255, 0.92);
+
+    --dropdown-muted:
+        rgba(255, 255, 255, 0.60);
+
+    --dropdown-hover:
+        rgba(22, 226, 138, 0.12);
+
+    --dropdown-hover-text:
+        #16E28A;
+
+    --dropdown-divider:
+        rgba(255, 255, 255, 0.10);
+
+    --dropdown-logout:
+        #FF6B81;
+
+    --dropdown-logout-hover:
+        rgba(255, 71, 87, 0.12);
+
+
+    /* Avatar */
+
+    --avatar-bg:
+        linear-gradient(
+            135deg,
+            #4CAF50,
+            #2E7D32
+        );
+
+    --avatar-text:
+        #FFFFFF;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header:where(.site-header) {
+
+    position: fixed !important;
+
+    top: 20px !important;
+    left: 50% !important;
+
+    transform: translateX(-50%) !important;
+
+    width: calc(100% - 60px) !important;
+    max-width: 1400px !important;
+
+    height: 85px !important;
+    min-height: 85px !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row !important;
+
+    padding: 0 35px !important;
+
+    margin: 0 !important;
+
+    border-radius: 24px !important;
+
+    z-index: 9999 !important;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.investment-trigger{
+    color: white;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+
+    width: 65px !important;
+
+    height: auto !important;
+
+    display: block;
+
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   MENU
+   ========================================================= */
+
+nav ul {
+
+    display: flex !important;
+
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    gap: 40px !important;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+nav a {
+
+    position: relative;
+
+    color: var(--nav-text);
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-family: sans-serif;
+
+    font-weight: 600;
+
+    transition:
+        color 0.3s ease;
+}
+
+
+nav a:hover {
+
+    color: var(--nav-text-hover);
+}
+
+
+nav a::after {
+
+    content: '';
+
+    position: absolute;
+
+    bottom: -8px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 50px;
+
+    background: var(--nav-green);
+
+    transition:
+        width 0.3s ease;
+}
+
+
+nav a:hover::after {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   ÁREA DIREITA
+   ========================================================= */
+
+.home_bot {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.user_area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.user_name {
+
+    color: var(--nav-text);
+
+    font-weight: 600;
+
+    font-size: 15px;
+
+    transition:
+        color 0.3s ease;
+}
+
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
+
+.button_log {
+
+    border: none;
+
+    border-radius: 50px;
+
+    padding: 12px 22px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+
+    background: var(--nav-green);
+
+    color: var(--nav-button-text);
+
+    box-shadow:
+        0 8px 20px rgba(22, 226, 138, 0.25);
+}
+
+
+.button_log:hover {
+
+    transform: translateY(-3px);
+
+    background: var(--nav-green-dark);
+}
+
+
+.button_log.conectar {
+
+    background: var(--nav-secondary-bg);
+
+    color: var(--nav-text);
+
+    border: 1px solid var(--nav-secondary-border);
+
+    box-shadow: none;
+}
+
+
+.button_log.conectar:hover {
+
+    background: var(--nav-secondary-hover);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   DROPDOWN DO USUÁRIO
+   ========================================================= */
+
+.user_dropdown {
+
+    position: relative;
+}
+
+
+.user_dropdown > a {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+}
+
+
+.user_dropdown img {
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease;
+
+    object-fit: cover;
+
+    width: 45px;
+    height: 45px;
+}
+
+
+.user_dropdown img:hover {
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.avatar_img,
+.avatar_placeholder {
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.avatar_placeholder {
+
+    background: var(--avatar-bg);
+
+    color: var(--avatar-text);
+
+    font-size: 1.1rem;
+
+    font-weight: 600;
+
+    font-family: "Inter", sans-serif;
+}
+
+
+/* =========================================================
+   LINK DO AVATAR
+   ========================================================= */
+
+#avatarBtn {
+
+    text-decoration: none;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.avatar_btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-block;
+}
+
+
+/* =========================================================
+   DROPDOWN
+   ========================================================= */
+
+.dropdown_menu {
+
+    display: none;
+
+    opacity: 0;
+
+    position: absolute;
+
+    top: calc(100% + 15px);
+
+    right: 0;
+
+    min-width: 230px;
+
+    background: var(--dropdown-bg);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid var(--dropdown-border);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25),
+        0 0 0 1px var(--dropdown-border);
+
+    padding: 10px;
+
+    z-index: 9999;
+
+    transition:
+        opacity 0.2s ease;
+}
+
+
+.dropdown_menu.active {
+
+    display: block;
+
+    opacity: 1;
+}
+
+
+/* =========================================================
+   CABEÇALHO DO DROPDOWN
+   ========================================================= */
+
+.dropdown_header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    color: var(--dropdown-text);
+
+    font-size: 14px;
+
+    border-bottom:
+        1px solid var(--dropdown-divider);
+
+    margin-bottom: 6px;
+}
+
+
+.dropdown_header > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+
+.dropdown_header strong {
+
+    color: var(--dropdown-text);
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+.dropdown_header small {
+
+    color: var(--dropdown-muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   ITENS DO DROPDOWN
+   ========================================================= */
+
+.dropdown_item {
+
+    display: block;
+
+    padding: 10px 12px;
+
+    color: var(--dropdown-text);
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    border-radius: 10px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+
+.dropdown_item:hover {
+
+    background: var(--dropdown-hover);
+
+    color: var(--dropdown-hover-text);
+}
+
+
+/* =========================================================
+   DIVISOR
+   ========================================================= */
+
+.dropdown_menu hr {
+
+    border: none;
+
+    border-top:
+        1px solid var(--dropdown-divider);
+
+    margin: 6px 0;
+}
+
+
+/* =========================================================
+   SAIR
+   ========================================================= */
+
+.dropdown_item.logout {
+
+    color: var(--dropdown-logout);
+}
+
+
+.dropdown_item.logout:hover {
+
+    background: var(--dropdown-logout-hover);
+
+    color: var(--dropdown-logout);
+}
+
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    header:where(.site-header) {
+
+        width: calc(100% - 30px);
+
+        height: 75px;
+
+        padding: 0 20px;
+
+        border-radius: 20px;
+    }
+
+
+    .logo {
+
+        width: 55px;
+    }
+
+
+    nav {
+
+        display: none;
+    }
+
+
+    .home_bot {
+
+        gap: 8px;
+    }
+
+
+    .button_log {
+
+        padding: 10px 15px;
+
+        font-size: 13px;
+    }
+
+
+    .user_area {
+
+        gap: 10px;
+    }
+
+
+    .user_name {
+
+        display: none;
+    }
+
+
+    .dropdown_menu {
+
+        right: -5px;
+
+        min-width: 210px;
+    }
+}
+
+
+/* =========================================================
+   TELAS MUITO PEQUENAS
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    header:where(.site-header) {
+
+        width: calc(100% - 20px);
+
+        padding: 0 14px;
+
+        top: 10px;
+    }
+
+
+    .button_log {
+
+        padding: 9px 12px;
+
+        font-size: 12px;
+    }
+
+
+    .home_bot {
+
+        gap: 5px;
+    }
+
+
+    .dropdown_menu {
+
+        right: -5px;
+
+        min-width: 200px;
+    }
+}
+/* =========================================
+   DROPDOWN EDUCAÇÃO
+========================================= */
+
+.education-dropdown {
+    position: relative !important;
+}
+
+
+/* BOTÃO EDUCAÇÃO */
+
+.education-trigger {
+    display: flex !important;
+    align-items: center;
+    gap: 7px;
+}
+
+
+/* SETINHA */
+
+.education-arrow {
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+    max-width: 7px !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+    border-right: 2px solid currentColor !important;
+    border-bottom: 2px solid currentColor !important;
+    background: transparent !important;
+    background-image: none !important;
+    display: inline-block !important;
+    flex: 0 0 7px !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 3px 5px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    transform: rotate(45deg) !important;
+    transform-origin: center;
+}
+
+
+/* GIRA A SETA */
+
+.education-dropdown:hover .education-arrow {
+    transform: rotate(225deg) translateY(-2px);
+}
+
+
+/* =========================================
+   GAVETA
+========================================= */
+
+.education-dropdown-menu {
+
+    position: absolute !important;
+
+    top: 100% !important;
+    left: 50% !important;
+
+    transform:
+        translateX(-50%)
+        translateY(12px);
+
+    width: 290px;
+
+    padding: 10px;
+
+    /* LIQUID GLASS */
+
+    background:
+        rgba(20, 40, 65, 0.88);
+
+    backdrop-filter:
+        blur(25px);
+
+    -webkit-backdrop-filter:
+        blur(25px);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius:
+        18px;
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.30);
+
+    /* ESCONDIDO */
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    /* ANIMAÇÃO */
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+
+    z-index: 999999;
+}
+
+
+/* =========================================
+   ABRIR NO HOVER
+========================================= */
+
+.education-dropdown:hover
+.education-dropdown-menu {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform:
+        translateX(-50%)
+        translateY(8px);
+
+}
+
+
+/* =========================================
+   CADA OPÇÃO
+========================================= */
+
+.education-dropdown-menu a {
+
+    display: flex !important;
+
+    align-items: center;
+
+    gap: 13px;
+
+    width: 100%;
+
+    padding: 13px;
+
+    border-radius: 13px;
+
+    text-decoration: none;
+
+    color: white;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+
+/* HOVER ITEM */
+
+.education-dropdown-menu a:hover {
+
+    background:
+        rgba(255, 255, 255, 0.10);
+
+    transform:
+        translateX(4px);
+
+}
+
+
+/* =========================================
+   ÍCONES
+========================================= */
+
+.education-dropdown-menu a > i {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: #54e39a;
+
+    background:
+        rgba(84, 227, 154, 0.12);
+
+}
+
+
+/* =========================================
+   TEXTOS
+========================================= */
+
+.education-dropdown-menu a div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+
+.education-dropdown-menu a strong {
+
+    font-size: 14px;
+
+    color: white;
+
+}
+
+
+.education-dropdown-menu a span {
+
+    font-size: 12px;
+
+    color:
+        rgba(255, 255, 255, 0.60);
+
+}
+/* =========================================
+   DROPDOWN INVESTIMENTOS
+========================================= */
+
+.investment-dropdown {
+    position: relative !important;
+}
+
+
+/* BOTÃO */
+
+.investment-trigger {
+    display: flex !important;
+    align-items: center;
+    gap: 7px;
+}
+
+
+/* AFDE dropdown repair */
+.education-dropdown,
+.investment-dropdown {
+    position: relative !important;
+}
+
+.education-dropdown-menu,
+.investment-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 14px) !important;
+    left: 50% !important;
+    width: 290px !important;
+    min-width: 290px !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+    padding: 10px !important;
+    transform: translateX(-50%) translateY(8px) !important;
+    background: rgba(7, 24, 43, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.30) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 999999;
+}
+
+.education-dropdown:hover .education-dropdown-menu,
+.investment-dropdown:hover .investment-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.education-dropdown-menu a,
+.investment-dropdown-menu a {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: 13px !important;
+    padding: 13px !important;
+    border-radius: 13px !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-decoration: none !important;
+}
+
+.education-dropdown-menu a div,
+.investment-dropdown-menu a div {
+    display: grid !important;
+    gap: 3px !important;
+}
+
+.education-dropdown-menu a strong,
+.investment-dropdown-menu a strong {
+    color: #ffffff !important;
+}
+
+.education-dropdown-menu a span,
+.investment-dropdown-menu a span {
+    color: rgba(255, 255, 255, 0.60) !important;
+}
+
+.education-dropdown-menu a:hover,
+.investment-dropdown-menu a:hover {
+    background: rgba(22, 226, 138, 0.10) !important;
+}
+
+.investment-arrow {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    flex: 0 0 7px;
+    border-right: 1.7px solid currentColor;
+    border-bottom: 1.7px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+}
+
+/* AFDE navbar desktop visibility repair */
+@media (min-width: 769px) {
+    header:where(.site-header) nav,
+    #portalMainNav,
+    nav#portalMainNav {
+        display: flex !important;
+        align-items: center;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: auto;
+    }
+
+    #portalMainNav ul {
+        display: flex !important;
+        align-items: center;
+        flex-direction: row;
+        width: auto;
+    }
+}
+
+/* AFDE responsive navbar repair */
+@media (min-width: 601px) {
+    #portalMainNav,
+    header:where(.site-header) nav,
+    nav#portalMainNav {
+        display: flex !important;
+        align-items: center;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: static;
+        width: auto;
+    }
+
+    #mobileNavToggle {
+        display: none !important;
+    }
+
+    #portalMainNav ul {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 24px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 980px) {
+    body > header:where(.site-header),
+    header:where(.site-header) {
+        width: calc(100% - 30px) !important;
+        padding: 0 18px !important;
+    }
+
+    #portalMainNav ul,
+    header:where(.site-header) nav ul {
+        gap: 12px !important;
+    }
+
+    #portalMainNav a,
+    header:where(.site-header) nav a {
+        font-size: 13px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    #mobileNavToggle {
+        display: flex !important;
+    }
+
+    #portalMainNav {
+        display: none !important;
+    }
+
+    #portalMainNav.mobile-open {
+        display: flex !important;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        width: 100%;
+        padding: 14px;
+        flex-direction: column;
+        background: rgba(7,24,43,.98);
+        border: 1px solid rgba(255,255,255,.10);
+        border-radius: 16px;
+    }
+
+    #portalMainNav.mobile-open ul {
+        display: grid !important;
+        width: 100%;
+        gap: 6px;
+    }
+}
+
+/* AFDE dropdown usability override */
+.education-trigger::after,
+.investment-trigger::after,
+.education-dropdown-menu a::after,
+.investment-dropdown-menu a::after {
+    content: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+}
+
+.education-trigger,
+.investment-trigger,
+.education-dropdown-menu a,
+.investment-dropdown-menu a {
+    text-decoration: none !important;
+}
+
+.education-arrow,
+.investment-arrow {
+    width: auto !important;
+    height: auto !important;
+    min-width: 10px;
+    border: none !important;
+    background: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto !important;
+    padding: 0;
+    margin-left: 2px;
+    color: currentColor;
+    font-family: sans-serif !important;
+    font-size: 13px !important;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: none;
+    transform: none !important;
+}
+
+.education-dropdown.open .education-arrow,
+.investment-dropdown.open .investment-arrow,
+.education-dropdown:hover .education-arrow,
+.investment-dropdown:hover .investment-arrow {
+    transform: rotate(180deg) !important;
+}
+
+.education-dropdown-menu,
+.investment-dropdown-menu {
+    top: calc(100% + 18px) !important;
+    margin-top: 8px;
+}
+
+.education-dropdown.open .education-dropdown-menu,
+.investment-dropdown.open .investment-dropdown-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+/* =========================================================
+   SETAS FINAIS DOS DROPDOWNs - prioridade absoluta
+========================================================= */
+.education-arrow,
+.investment-arrow {
+    width: 7px !important;
+    height: 7px !important;
+    min-width: 7px !important;
+    max-width: 7px !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+    border-right: 2px solid currentColor !important;
+    border-bottom: 2px solid currentColor !important;
+    background: transparent !important;
+    background-image: none !important;
+    display: inline-block !important;
+    flex: 0 0 7px !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 3px 5px !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    transform: rotate(45deg) !important;
+    transform-origin: center;
+}
+
+.education-dropdown.open .education-arrow,
+.investment-dropdown.open .investment-arrow,
+.education-dropdown:hover .education-arrow,
+.investment-dropdown:hover .investment-arrow {
+    transform: rotate(225deg) !important;
+}
+
+/* =========================================================
+   PADRONIZAÇÃO DA NAVBAR NO MODO CLARO
+   Visual alinhado à navbar da Arena
+   ========================================================= */
+html.claro header:where(.site-header) {
+    background: linear-gradient(135deg, rgba(126, 147, 180, 0.96), rgba(91, 112, 150, 0.96)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+        0 14px 44px rgba(45, 61, 86, 0.20),
+        inset 0 1px rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(18px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+}
+
+html.claro header:where(.site-header) nav,
+html.claro #portalMainNav,
+html.claro #portalMainNav ul {
+    background: transparent !important;
+}
+
+html.claro header:where(.site-header) nav a,
+html.claro #portalMainNav a,
+html.claro .user_name {
+    color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html.claro header:where(.site-header) nav a:hover,
+html.claro #portalMainNav a:hover {
+    color: #16E28A !important;
+}
+
+html.claro .education-dropdown-menu,
+html.claro .investment-dropdown-menu,
+html.claro .user-dropdown-menu,
+html.claro .dropdown_menu {
+    background: linear-gradient(145deg, rgba(126, 147, 180, 0.98), rgba(91, 112, 150, 0.98)) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 20px 45px rgba(45, 61, 86, 0.28) !important;
+}
+
+html.claro #portalMainNav li,
+html.claro #portalMainNav li > a,
+html.claro #portalMainNav a,
+html.claro header:where(.site-header) nav li,
+html.claro header:where(.site-header) nav li > a,
+html.claro header:where(.site-header) nav a {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+}
+
+html.claro #portalMainNav li:hover,
+html.claro #portalMainNav li:hover > a,
+html.claro #portalMainNav a:hover,
+html.claro header:where(.site-header) nav li:hover,
+html.claro header:where(.site-header) nav li:hover > a,
+html.claro header:where(.site-header) nav a:hover {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Nome do usuário — contraste no modo claro */
+html.claro .user_name,
+html.claro #avatarBtn .user_name,
+html.claro header:where(.site-header) .user_name {
+  color: #0A2540 !important;
+}
+
+html.escuro .user_name,
+html.escuro #avatarBtn .user_name,
+html.escuro header:where(.site-header) .user_name {
+  color: rgba(255,255,255,.96) !important;
+}
+
+/* =========================================================
+   DROPDOWN DO PERFIL — CONTRASTE FINAL
+========================================================= */
+html.claro .dropdown_menu {
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(238,247,245,.96)) !important;
+    border: 1px solid rgba(31,65,105,.18) !important;
+    box-shadow: 0 18px 50px rgba(42,72,100,.20), inset 0 1px rgba(255,255,255,.88) !important;
+}
+
+html.claro .dropdown_header,
+html.claro .dropdown_header strong,
+html.claro .dropdown_header small,
+html.claro .dropdown_item {
+    color: #0A2540 !important;
+}
+
+html.claro .dropdown_header small { color: #475569 !important; }
+html.claro .dropdown_item { background: transparent; }
+html.claro .dropdown_item i { color: #0b9f62 !important; }
+html.claro .dropdown_item:hover {
+    background: rgba(22, 226, 138,.16) !important;
+    color: #0A2540 !important;
+}
+html.claro .dropdown_item.logout,
+html.claro .dropdown_item.logout i {
+    color: #b42318 !important;
+}
+
+html.escuro .dropdown_menu {
+    background: linear-gradient(145deg, rgba(26,40,72,.98), rgba(20,31,57,.98)) !important;
+    border: 1px solid rgba(225,239,255,.18) !important;
+    box-shadow: 0 18px 50px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.10) !important;
+}
+
+html.escuro .dropdown_header,
+html.escuro .dropdown_header strong,
+html.escuro .dropdown_item {
+    color: #f6f9ff !important;
+}
+html.escuro .dropdown_header small { color: rgba(227,235,255,.68) !important; }
+html.escuro .dropdown_item i { color: #16E28A !important; }
+
+/* =========================================================
+   NAVBAR RESPONSIVA — bloco final (prevalece sobre os anteriores)
+   >= 1281px  layout completo
+   1101-1280  sem o nome do usuário, links compactos
+   <= 1100px  menu hambúrguer com painel abaixo da navbar
+   ========================================================= */
+
+/* Espaçamento fluido no desktop */
+html body header.site-header #portalMainNav ul {
+    gap: clamp(18px, 2.3vw, 40px) !important;
+}
+html body header.site-header #portalMainNav > ul > li > a {
+    white-space: nowrap;
+}
+
+/* O logo também aponta para a home: não sublinhar como "página atual" */
+html body header.site-header > a.lg-current-page::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Botão hambúrguer (escondido por padrão) */
+html body header.site-header #mobileNavToggle {
+    display: none !important;
+    order: 3;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    margin-left: 10px;
+    padding: 0;
+    border: 1px solid var(--dropdown-border, rgba(255, 255, 255, .12));
+    border-radius: 12px;
+    background: var(--nav-secondary-bg, rgba(255, 255, 255, .08));
+    color: var(--nav-text, #fff);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background .2s ease, border-color .2s ease;
+}
+html body header.site-header #mobileNavToggle:hover {
+    border-color: var(--nav-green, #16E28A);
+}
+html body header.site-header #mobileNavToggle:focus-visible {
+    outline: 2px solid var(--nav-green, #16E28A);
+    outline-offset: 2px;
+}
+html body header.site-header #mobileNavToggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .25s ease, opacity .2s ease;
+}
+html body header.site-header #mobileNavToggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+html body header.site-header #mobileNavToggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+html body header.site-header #mobileNavToggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- 1101px a 1280px ---------- */
+@media (min-width: 1101px) and (max-width: 1280px) {
+    html body header.site-header {
+        width: calc(100% - 40px) !important;
+        padding: 0 24px !important;
+    }
+    html body header.site-header #portalMainNav ul { gap: 18px !important; }
+    html body header.site-header #portalMainNav > ul > li > a { font-size: 14.5px !important; }
+    html body header.site-header .user_name { display: none !important; }
+    html body header.site-header .button_log { padding: 10px 16px; font-size: 14px; }
+}
+
+/* ---------- até 1100px: menu hambúrguer ---------- */
+@media (max-width: 1100px) {
+    html body header.site-header {
+        width: calc(100% - 32px) !important;
+        height: 72px !important;
+        min-height: 72px !important;
+        top: 14px !important;
+        padding: 0 16px 0 20px !important;
+        border-radius: 20px !important;
+    }
+    html body header.site-header .logo { width: 54px !important; }
+    html body header.site-header #mobileNavToggle { display: flex !important; }
+    html body header.site-header .home_bot { order: 2; margin-left: auto; gap: 8px; }
+    html body header.site-header .user_name { display: none !important; }
+    html body header.site-header .button_log { padding: 9px 14px; font-size: 13px; }
+
+    html body header.site-header #portalMainNav {
+        display: none !important;
+    }
+    html body header.site-header #portalMainNav.mobile-open {
+        display: block !important;
+        position: absolute !important;
+        top: calc(100% + 10px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        padding: 10px !important;
+        background: rgba(8, 18, 36, .985) !important;
+        border: 1px solid var(--dropdown-border, rgba(255, 255, 255, .10)) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 22px 50px rgba(0, 0, 0, .35) !important;
+        backdrop-filter: blur(24px) saturate(1.4);
+        -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    }
+    html body header.site-header #portalMainNav.mobile-open ul {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px !important;
+        width: 100%;
+    }
+    html body header.site-header #portalMainNav.mobile-open > ul > li { min-width: 0; }
+    html body header.site-header #portalMainNav.mobile-open > ul > li > a {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px !important;
+        border-radius: 12px;
+        font-size: 15px !important;
+        color: var(--nav-text) !important;
+        background: transparent;
+    }
+    html body header.site-header #portalMainNav.mobile-open > ul > li > a:hover,
+    html body header.site-header #portalMainNav.mobile-open > ul > li > a.lg-current-page {
+        background: rgba(22, 226, 138, .10);
+        color: var(--nav-green, #16E28A) !important;
+    }
+    html body header.site-header #portalMainNav.mobile-open > ul > li > a::after { content: none !important; }
+
+    /* "Investimentos" ocupa a linha inteira e expande dentro do painel */
+    html body header.site-header #portalMainNav.mobile-open .investment-dropdown { grid-column: 1 / -1; }
+    html body header.site-header #portalMainNav.mobile-open .investment-dropdown-menu {
+        position: static !important;
+        display: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 4px 0 6px !important;
+        padding: 6px !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        box-shadow: none !important;
+        background: rgba(255, 255, 255, .04) !important;
+    }
+    html body header.site-header #portalMainNav.mobile-open .investment-dropdown.open .investment-dropdown-menu {
+        display: grid !important;
+    }
+}
+
+@media (max-width: 560px) {
+    html body header.site-header #portalMainNav.mobile-open ul { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+    html body header.site-header {
+        width: calc(100% - 20px) !important;
+        top: 10px !important;
+        padding: 0 10px 0 14px !important;
+    }
+    html body header.site-header .logo { width: 48px !important; }
+    html body header.site-header .button_log { padding: 8px 11px; font-size: 12px; }
+    html body header.site-header #mobileNavToggle { width: 42px; height: 42px; flex-basis: 42px; margin-left: 6px; }
+}

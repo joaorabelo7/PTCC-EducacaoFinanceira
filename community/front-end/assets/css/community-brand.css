@@ -1,0 +1,139 @@
+/* Unified AFDE brand layer: removes the legacy sunset/cyan/violet treatment. */
+html:not(.claro) body.community-native-page {
+  --sunset-ink: #101A32;
+  --sunset-panel: #101A32;
+  --sunset-panel-2: #070B16;
+  --sunset-cyan: #16E28A;
+  --sunset-violet: #16E28A;
+  --sunset-blue: #16E28A;
+  --sunset-green: #16E28A;
+  --sunset-accent: #16E28A;
+  --sunset-line: rgba(196, 224, 255, .20);
+  --orange: #16E28A;
+  --coral: #16E28A;
+  --pink: #16E28A;
+  --green: #16E28A;
+  --bg: #101A32;
+  --text: #F6F9FF;
+  --muted: rgba(227, 235, 255,.72);
+  background: radial-gradient(circle at 82% -10%, rgba(22,226,138,.15), transparent 32rem), linear-gradient(135deg,#101A32,#070B16) !important;
+  color: #F6F9FF !important;
+}
+html:not(.claro) body.community-native-page .topbar,
+html:not(.claro) body.community-native-page .hero-card,
+html:not(.claro) body.community-native-page .post-card,
+html:not(.claro) body.community-native-page .video-card,
+html:not(.claro) body.community-native-page .community-card,
+html:not(.claro) body.community-native-page .create-card,
+html:not(.claro) body.community-native-page .empty-card,
+html:not(.claro) body.community-native-page .friends-panel,
+html:not(.claro) body.community-native-page .chat-panel,
+html:not(.claro) body.community-native-page .visual-card,
+html:not(.claro) body.community-native-page .story-bubble,
+html:not(.claro) body.community-native-page .group-room,
+html:not(.claro) body.community-native-page .members-panel,
+html:not(.claro) body.community-native-page .auth-modal,
+html:not(.claro) body.community-native-page .onboarding-card,
+html:not(.claro) body.community-native-page .video-viewer-dialog,
+html:not(.claro) body.community-native-page .story-view-card,
+html:not(.claro) body.community-native-page .posts-toolbar,
+html:not(.claro) body.community-native-page .post-composer {
+  background: linear-gradient(145deg, rgba(30, 49, 82,.86), rgba(14, 25, 48,.72)) !important;
+  border-color: rgba(196, 224, 255, .20) !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+}
+html:not(.claro) body.community-native-page h1, html:not(.claro) body.community-native-page h2, html:not(.claro) body.community-native-page h3,
+html:not(.claro) body.community-native-page .topbar h1, html:not(.claro) body.community-native-page .topbar .eyebrow,
+html:not(.claro) body.community-native-page .feed-subheading h2 { color: #F6F9FF !important; }
+html:not(.claro) body.community-native-page .primary-btn,
+html:not(.claro) body.community-native-page .nav-create,
+html:not(.claro) body.community-native-page .community-terms-pagination .primary-btn,
+html:not(.claro) body.community-native-page .community-terms-actions .primary-btn {
+  background: linear-gradient(110deg,#16E28A,#0DB873) !important;
+  color: #06150F !important;
+  border-color: rgba(22,226,138,.62) !important;
+  box-shadow: 0 12px 28px rgba(22,226,138,.18), inset 0 1px rgba(255,255,255,.42) !important;
+}
+html:not(.claro) body.community-native-page input, html:not(.claro) body.community-native-page textarea, html:not(.claro) body.community-native-page select {
+  background: rgba(14, 25, 48,.70) !important;
+  color: #F6F9FF !important;
+  border-color: rgba(196, 224, 255, .20) !important;
+}
+html:not(.claro) body.community-native-page .outline-btn, html:not(.claro) body.community-native-page .icon-btn,
+html:not(.claro) body.community-native-page .subnav-btn, html:not(.claro) body.community-native-page .creator-option,
+html:not(.claro) body.community-native-page .search-panel, html:not(.claro) body.community-native-page .notification-panel {
+  background: rgba(30, 49, 82,.74) !important;
+  border-color: rgba(196, 224, 255, .20) !important;
+  color: #F6F9FF !important;
+}
+html:not(.claro) body.community-native-page .story-ring,
+html:not(.claro) body.community-native-page .avatar-button,
+html:not(.claro) body.community-native-page .reel-action.active { background: linear-gradient(135deg,#16E28A,#0DB873) !important; }
+html:not(.claro) body.community-native-page .community-back-button { background: rgba(30, 49, 82,.82) !important; color: #F6F9FF !important; border-color: rgba(196, 224, 255, .20) !important; }
+html:not(.claro) body.community-native-page .community-terms-card { background: linear-gradient(145deg,#101A32,#070B16) !important; color: #F6F9FF !important; }
+@media (prefers-reduced-transparency: reduce) {
+  html:not(.claro) body.community-native-page .topbar, html:not(.claro) body.community-native-page .hero-card, html:not(.claro) body.community-native-page .post-card,
+  html:not(.claro) body.community-native-page .video-card, html:not(.claro) body.community-native-page .community-card, html:not(.claro) body.community-native-page .create-card,
+  html:not(.claro) body.community-native-page .empty-card, html:not(.claro) body.community-native-page .auth-modal { -webkit-backdrop-filter: none; backdrop-filter: none; background: #101A32 !important; }
+}
+
+/* Surfaces that are rendered by the social module with legacy literal colors. */
+html:not(.claro) body.community-native-page > header,
+html.claro body.community-native-page > header,
+html.escuro body.community-native-page > header {
+  background: linear-gradient(145deg, rgba(30, 49, 82,.94), rgba(14, 25, 48,.88)) !important;
+  border-color: rgba(196, 224, 255, .20) !important;
+  box-shadow: 0 18px 50px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important;
+}
+html:not(.claro) body.community-native-page > header nav a,
+html:not(.claro) body.community-native-page > header .user_name { color: #F6F9FF !important; }
+html:not(.claro) body.community-native-page .messages-layout,
+html:not(.claro) body.community-native-page .group-room-grid,
+html:not(.claro) body.community-native-page .reel-card,
+html:not(.claro) body.community-native-page .visual-stack .visual-card,
+html:not(.claro) body.community-native-page .notification-panel,
+html:not(.claro) body.community-native-page .search-panel,
+html:not(.claro) body.community-native-page .community-terms-card,
+html:not(.claro) body.community-native-page .reel-comments-panel,
+html:not(.claro) body.community-native-page .post-composer,
+html:not(.claro) body.community-native-page .upload-progress {
+  background: linear-gradient(145deg, rgba(30, 49, 82,.86), rgba(14, 25, 48,.76)) !important;
+  border-color: rgba(196, 224, 255, .20) !important;
+  color: #F6F9FF !important;
+}
+html:not(.claro) body.community-native-page .message-bubble,
+html:not(.claro) body.community-native-page .comment-row,
+html:not(.claro) body.community-native-page .friend-item,
+html:not(.claro) body.community-native-page .community-card .join-community,
+html:not(.claro) body.community-native-page .reel-action {
+  background: rgba(30, 49, 82,.72) !important;
+  border-color: rgba(227, 235, 255,.16) !important;
+  color: #F6F9FF !important;
+}
+html:not(.claro) body.community-native-page .video-thumb,
+html:not(.claro) body.community-native-page .group-card-media,
+html:not(.claro) body.community-native-page .visual-media { background: linear-gradient(135deg,#16253F,#101A32) !important; }
+html:not(.claro) body.community-native-page .story-ring .story-placeholder { background: #101A32 !important; color: #16E28A !important; border-color: #101A32 !important; }
+html:not(.claro) body.community-native-page .content-location,
+html:not(.claro) body.community-native-page .story-author,
+html:not(.claro) body.community-native-page .video-viewer-owner,
+html:not(.claro) body.community-native-page .content-block,
+html:not(.claro) body.community-native-page .content-report { color: #16E28A !important; }
+
+/* Neutralização adicional de literais herdados do tema sunset. */
+html:not(.claro) body.community-native-page .primary-btn,html:not(.claro) body.community-native-page .nav-create,html:not(.claro) body.community-native-page .story-ring,html:not(.claro) body.community-native-page .avatar,html:not(.claro) body.community-native-page .friend-avatar,html:not(.claro) body.community-native-page .profile-avatar,html:not(.claro) body.community-native-page .sun-core,html:not(.claro) body.community-native-page .store-item.coral,html:not(.claro) body.community-native-page .store-item.orange,html:not(.claro) body.community-native-page .store-item.purple{background:linear-gradient(135deg,#16E28A,#0DB873)!important;color:#06150F!important}
+html:not(.claro) body.community-native-page .video-thumb,html:not(.claro) body.community-native-page .video-thumb.purple,html:not(.claro) body.community-native-page .group-card-media,html:not(.claro) body.community-native-page .message-bubble.mine,html:not(.claro) body.community-native-page .profile-cover{background:linear-gradient(145deg,rgba(30, 49, 82,.94),rgba(14, 25, 48,.88))!important;border-color:rgba(196, 224, 255, .20)!important}
+html:not(.claro) body.community-native-page .hero-card h2 em,html:not(.claro) body.community-native-page .text-btn,html:not(.claro) body.community-native-page .filter-btn,html:not(.claro) body.community-native-page .outline-btn,html:not(.claro) body.community-native-page .rank-number,html:not(.claro) body.community-native-page .community-icon,html:not(.claro) body.community-native-page .create-icon,html:not(.claro) body.community-native-page .auth-symbol,html:not(.claro) body.community-native-page .empty-card span,html:not(.claro) body.community-native-page .video-viewer-owner,html:not(.claro) body.community-native-page .content-location,html:not(.claro) body.community-native-page .content-report{color:#16E28A!important}
+html:not(.claro) body.community-native-page .nav-item.active,html:not(.claro) body.community-native-page .subnav-btn.active,html:not(.claro) body.community-native-page .video-actions button.active,html:not(.claro) body.community-native-page .video-viewer-actions button.active{background:rgba(22,226,138,.12)!important;color:#16E28A!important;border-color:rgba(22,226,138,.38)!important;box-shadow:none!important}
+html:not(.claro) body.community-native-page .progress span,html:not(.claro) body.community-native-page .upload-progress-fill{background:#16E28A!important}
+html:not(.claro) body.community-native-page .community-terms-backdrop{background:rgba(14, 25, 48,.86)!important}
+
+/* Últimos elementos sociais que usavam laranja literal no tema legado. */
+html:not(.claro) body.community-native-page .notification-badge,html:not(.claro) body.community-native-page .notification-avatar,html:not(.claro) body.community-native-page .group-message .admin-crown,html:not(.claro) body.community-native-page .call-placeholder>span,html:not(.claro) body.community-native-page .tab-delete,html:not(.claro) body.community-native-page .delete-message,html:not(.claro) body.community-native-page .comment-delete,html:not(.claro) body.community-native-page .more{color:#16E28A!important}
+html:not(.claro) body.community-native-page .notification-badge,html:not(.claro) body.community-native-page .notification-item.unread,html:not(.claro) body.community-native-page .call-placeholder,html:not(.claro) body.community-native-page .friend-item:hover,html:not(.claro) body.community-native-page .friend-item.selected,html:not(.claro) body.community-native-page .attachment-button:hover{background:rgba(22,226,138,.10)!important;border-color:rgba(22,226,138,.34)!important}
+html:not(.claro) body.community-native-page .notification-avatar,html:not(.claro) body.community-native-page .friend-avatar{background:linear-gradient(135deg,#16E28A,#0DB873)!important;color:#06150F!important}
+html:not(.claro) body.community-native-page .orbit,html:not(.claro) body.community-native-page .orbit-a,html:not(.claro) body.community-native-page .orbit-b{border-color:rgba(22,226,138,.34)!important}
