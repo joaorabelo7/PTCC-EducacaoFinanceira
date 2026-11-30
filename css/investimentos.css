@@ -3118,3 +3118,22 @@ html.escuro body.renda-variavel-page .hero_variavel_card::after {
 
 
 }
+
+/* Ícones dos tipos de renda variável (Font Awesome, carregado pela navbar).
+   Seletor reforçado: o CSS do Font Awesome é carregado depois e redefine display/line-height. */
+.tipo_icon_variavel i.fa-solid {
+    display: block;
+    font-size: 28px;
+    line-height: 1;
+    color: #16E28A;
+    transition: transform .3s ease;
+}
+.tipo_card_variavel:hover .tipo_icon_variavel {
+    background: rgba(22, 226, 138, 0.18);
+}
+.tipo_card_variavel:hover .tipo_icon_variavel i.fa-solid {
+    transform: scale(1.1);
+}
+html.claro .tipo_icon_variavel i.fa-solid {
+    color: #0B9F62;
+}

@@ -53,15 +53,10 @@ try {
     $agora = new DateTimeImmutable('now', $timezone);
     $limiteAtual = $agora->format('Y-m-d H:i:s');
 
-    if ($inicioMes < $dataCriacao->modify('first day of this month')->setTime(0, 0)) {
-        calendarioJson([
-            'sucesso' => false,
-            'mensagem' => 'Esse mês é anterior à criação da conta.'
-        ], 400);
-    }
-
+    // Qualquer mês pode ser consultado (inclusive antes da criação da conta e no futuro),
+    // e o mês inteiro é carregado — lançamentos agendados para dias futuros também aparecem.
     $inicio = $inicioMes->format('Y-m-d H:i:s');
-    $fim = $proximoMes > $agora ? $limiteAtual : $proximoMes->format('Y-m-d H:i:s');
+    $fim = $proximoMes->format('Y-m-d H:i:s');
 
     $stmt = $pdo->prepare(<<<'SQL'
         SELECT

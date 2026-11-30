@@ -888,7 +888,21 @@ body.calculadora-page .cotacoes-controles select {
   background: rgba(2, 10, 25, .42);
   color: #f6f9ff;
 }
-body.calculadora-page .cotacoes-controles select option { color: #102039; }
+/* Opções da lista: fundo e texto explícitos para não sumirem no dropdown nativo */
+body.calculadora-page .cotacoes-controles select option {
+  background-color: #0E1A2E;
+  color: #F6F9FF;
+}
+body.calculadora-page .cotacoes-controles select option:disabled {
+  color: #94A3B8;
+}
+html.claro body.calculadora-page .cotacoes-controles select option {
+  background-color: #FFFFFF;
+  color: #102039;
+}
+html.claro body.calculadora-page .cotacoes-controles select option:disabled {
+  color: #64748B;
+}
 body.calculadora-page .cotacoes-controles button {
   min-height: 44px;
   border: 1px solid rgba(22, 226, 138, .5);

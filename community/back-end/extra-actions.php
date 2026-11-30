@@ -70,7 +70,7 @@ function api_extra_post(PDO $pdo, int $uid, string $action, array $json): bool
 
     if ($action === 'delete_post') {
         $id = filter_var($json['post_id'] ?? null, FILTER_VALIDATE_INT); if (!$id) api_fail('Publicação inválida.');
-        $s = $pdo->prepare('DELETE FROM comunidade_publicacoes WHERE id=? AND usuario_id=?'); $s->execute([$id, $uid]); if (!$s->rowCount()) api_fail('Publicação não encontrada ou não pertence a você.', 403); comunidade_json(['ok'=>true]);
+        $s = $pdo->prepare('DELETE FROM comunidade_publicacoes WHERE id=? AND usuario_id=?'); $s->execute([$id, $uid]); if (!$s->rowCount()) api_fail('Publicação não encontrada ou não pertence a você.', 403); if (comunidade_garantir_tabela_curtidas($pdo)) { $s = $pdo->prepare('DELETE FROM comunidade_curtidas_publicacoes WHERE publicacao_id=?'); $s->execute([$id]); } comunidade_json(['ok'=>true]);
     }
 
     if ($action === 'delete_video') {

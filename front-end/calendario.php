@@ -78,7 +78,7 @@ if (!in_array($tema, ['claro', 'escuro'], true)) {
 
     <link
         rel="stylesheet"
-        href="../css/calendario.css?v=4"
+        href="../css/calendario.css?v=6"
     >
 
     <link
@@ -616,6 +616,7 @@ if (!in_array($tema, ['claro', 'escuro'], true)) {
 <!-- MODAL: NOVA MOVIMENTAÇÃO -->
 <div id="modalMov" class="mov_modal" role="dialog" aria-modal="true" aria-labelledby="modalMovTitulo" hidden>
     <form id="formMov" class="mov_modal_box glass" novalidate>
+        <input type="hidden" id="movId" name="id" value="">
         <div class="mov_modal_header">
             <h2 id="modalMovTitulo">Nova movimentação</h2>
             <button type="button" class="mov_close" id="fecharModalMov" aria-label="Fechar">
@@ -641,7 +642,11 @@ if (!in_array($tema, ['claro', 'escuro'], true)) {
         <p id="movErro" class="mov_error" role="alert"></p>
         <button type="submit" class="sync_button primary mov_submit">
             <span class="material-icons">check</span>
-            <span>Salvar movimentação</span>
+            <span id="movSubmitTexto">Salvar movimentação</span>
+        </button>
+        <button type="button" class="sync_button mov_delete hidden" id="btnExcluirMov">
+            <span class="material-icons">delete</span>
+            <span>Excluir movimentação</span>
         </button>
     </form>
 </div>
@@ -1364,37 +1369,8 @@ btnProximo.addEventListener(
 
     () => {
 
-
-        const hoje =
-            new Date();
-
-
-        const mesHoje =
-            hoje.getMonth() + 1;
-
-
-        const anoHoje =
-            hoje.getFullYear();
-
-
-        if (
-
-            anoAtual > anoHoje ||
-
-            (
-
-                anoAtual === anoHoje &&
-
-                mesAtual >= mesHoje
-
-            )
-
-        ) {
-
-            return;
-
-        }
-
+        // Meses futuros liberados: o usuário pode planejar lançamentos em qualquer data.
+        if (anoAtual >= 2100 && mesAtual >= 12) return;
 
         mesAtual++;
 
@@ -1454,6 +1430,12 @@ carregarHistorico();
     const movTipo = document.getElementById('movTipo');
     const movCategoria = document.getElementById('movCategoria');
     const movErro = document.getElementById('movErro');
+    const movId = document.getElementById('movId');
+    const movValor = document.getElementById('movValor');
+    const movDescricao = document.getElementById('movDescricao');
+    const movTitulo = document.getElementById('modalMovTitulo');
+    const movSubmitTexto = document.getElementById('movSubmitTexto');
+    const btnExcluirMov = document.getElementById('btnExcluirMov');
 
     const categoriasMov = {
         entrada: ['Salário', 'Freelance', 'Investimentos', 'Presente', 'Outros'],
@@ -1514,16 +1496,15 @@ carregarHistorico();
         for (let dia = 1; dia <= totalDias; dia++) {
             const iso = isoDia(dia);
             const info = dias[dia] || null;
+            // Todos os dias são clicáveis; dias futuros só ganham um visual diferente.
             const futuro = iso > dados.hoje;
-            const antesDaConta = iso < dados.criacao_conta;
             const botao = document.createElement('button');
             botao.type = 'button';
             botao.className = 'calendar_day';
             if (iso === dados.hoje) botao.classList.add('today');
-            if (futuro || antesDaConta) botao.classList.add('disabled');
+            if (futuro) botao.classList.add('future');
             if (estado.diaSelecionado && estado.diaSelecionado.dia === dia) botao.classList.add('selected');
             if (info) botao.classList.add('has_moves');
-            botao.disabled = futuro || antesDaConta;
             const partes = [`${dia} de ${nomesMeses[mesAtual - 1]}`];
             if (info) partes.push(`${info.quantidade} movimentação${info.quantidade === 1 ? '' : 'ões'}`);
             botao.setAttribute('aria-label', partes.join(', '));
@@ -1577,9 +1558,19 @@ carregarHistorico();
                     <small>${esc(m.categoria)} · ${esc(m.hora)} · ${m.fonte === 'open_finance' ? 'Banco conectado' : 'Lançamento manual'}</small>
                 </div>
                 <span class="day_item_value">${m.tipo === 'entrada' ? '+' : '-'} ${formatarMoeda(m.valor)}</span>
+                ${m.fonte === 'manual' ? `
+                <span class="day_item_actions">
+                    <button type="button" class="day_item_btn" data-editar-mov="${Number(m.id)}" aria-label="Editar movimentação" title="Editar">
+                        <span class="material-icons">edit</span>
+                    </button>
+                    <button type="button" class="day_item_btn danger" data-excluir-mov="${Number(m.id)}" aria-label="Excluir movimentação" title="Excluir">
+                        <span class="material-icons">delete</span>
+                    </button>
+                </span>` : `<span class="day_item_actions locked" title="Movimentações do banco conectado não podem ser editadas aqui"><span class="material-icons">lock</span></span>`}
             </li>`).join('') : '<li class="day_empty">Nenhuma movimentação neste dia.</li>';
         const iso = isoDia(dia);
-        btnLancarNoDia.classList.toggle('hidden', iso > dados.hoje || iso < dados.criacao_conta);
+        btnLancarNoDia.classList.remove('hidden');
+        btnLancarNoDia.dataset.iso = iso;
     }
 
     /* ---------- Banco conectado ---------- */
@@ -1624,11 +1615,9 @@ carregarHistorico();
     function atualizarNavegacao() {
         const dados = estado.dados;
         if (!dados) return;
-        const atual = anoAtual * 12 + mesAtual;
-        const criacao = Number(dados.criacao_conta.slice(0, 4)) * 12 + Number(dados.criacao_conta.slice(5, 7));
-        const hoje = Number(dados.hoje.slice(0, 4)) * 12 + Number(dados.hoje.slice(5, 7));
-        btnAnterior.disabled = atual <= criacao;
-        btnProximo.disabled = atual >= hoje;
+        // Navegação livre entre meses (limitada só à faixa aceita pelo servidor: 2000–2100).
+        btnAnterior.disabled = anoAtual <= 2000 && mesAtual <= 1;
+        btnProximo.disabled = anoAtual >= 2100 && mesAtual >= 12;
     }
     btnAnterior.addEventListener('click', event => { if (btnAnterior.disabled) event.stopImmediatePropagation(); }, true);
 
@@ -1639,22 +1628,36 @@ carregarHistorico();
     }
 
     /* ---------- Modal de nova movimentação ---------- */
-    function preencherCategorias() {
-        const itens = categoriasMov[movTipo.value] || [];
+    function preencherCategorias(extra) {
+        const itens = [...(categoriasMov[movTipo.value] || [])];
+        if (extra && movTipo.value && !itens.includes(extra)) itens.unshift(extra);
         movCategoria.disabled = !itens.length;
         movCategoria.innerHTML = itens.length
             ? '<option value="" selected disabled>Selecione</option>' + itens.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')
             : '<option value="" selected disabled>Selecione o tipo primeiro</option>';
     }
-    movTipo.addEventListener('change', preencherCategorias);
+    movTipo.addEventListener('change', () => preencherCategorias());
 
-    function abrirModal(iso) {
+    function abrirModal(iso, mov = null) {
         const dados = estado.dados;
         form.reset();
-        preencherCategorias();
         movErro.textContent = '';
-        if (dados) { movData.min = dados.criacao_conta; movData.max = dados.hoje; }
+        movData.min = '2000-01-01';
+        movData.max = '2100-12-31';
         movData.value = iso || dados?.hoje || '';
+        movId.value = mov ? String(mov.id) : '';
+        movTitulo.textContent = mov ? 'Editar movimentação' : 'Nova movimentação';
+        movSubmitTexto.textContent = mov ? 'Salvar alterações' : 'Salvar movimentação';
+        btnExcluirMov.classList.toggle('hidden', !mov);
+        if (mov) {
+            movTipo.value = mov.tipo;
+            preencherCategorias(mov.categoria);
+            movCategoria.value = mov.categoria;
+            movValor.value = Number(mov.valor).toFixed(2);
+            movDescricao.value = mov.descricao || '';
+        } else {
+            preencherCategorias();
+        }
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
         setTimeout(() => movTipo.focus(), 30);
@@ -1666,7 +1669,7 @@ carregarHistorico();
     document.getElementById('btnNovaMovimentacao').addEventListener('click', () => {
         const sel = estado.diaSelecionado;
         const iso = sel ? isoDia(sel.dia) : null;
-        abrirModal(iso && estado.dados && iso <= estado.dados.hoje && iso >= estado.dados.criacao_conta ? iso : null);
+        abrirModal(iso);
     });
     btnLancarNoDia.addEventListener('click', () => abrirModal(isoDia(estado.diaSelecionado.dia)));
     document.getElementById('fecharModalMov').addEventListener('click', fecharModal);
@@ -1682,7 +1685,9 @@ carregarHistorico();
         try {
             const corpo = new FormData(form);
             corpo.append('csrf_token', csrf);
-            const resposta = await fetch('../back-end/processa_movimentacao.php', {
+            const editando = movId.value !== '';
+            if (editando) corpo.append('acao', 'editar'); else corpo.delete('id');
+            const resposta = await fetch(editando ? '../back-end/editar_movimentacao.php' : '../back-end/processa_movimentacao.php', {
                 method: 'POST', credentials: 'same-origin', body: corpo,
                 headers: { 'Accept': 'application/json', 'X-CSRF-Token': csrf }
             });
@@ -1697,6 +1702,52 @@ carregarHistorico();
         } finally {
             botao.disabled = false;
         }
+    });
+
+    /* ---------- Editar / excluir movimentações manuais ---------- */
+    function buscarMov(id) {
+        return (estado.dados?.movimentacoes || []).find(m => m.fonte === 'manual' && Number(m.id) === Number(id)) || null;
+    }
+
+    async function excluirMov(id) {
+        const mov = buscarMov(id);
+        const nome = mov ? (mov.descricao || mov.categoria) : 'esta movimentação';
+        if (!confirm(`Excluir "${nome}"? Essa ação não pode ser desfeita.`)) return false;
+        const corpo = new FormData();
+        corpo.append('acao', 'excluir');
+        corpo.append('id', String(id));
+        corpo.append('csrf_token', csrf);
+        const resposta = await fetch('../back-end/editar_movimentacao.php', {
+            method: 'POST', credentials: 'same-origin', body: corpo,
+            headers: { 'Accept': 'application/json', 'X-CSRF-Token': csrf }
+        });
+        const dados = await resposta.json().catch(() => ({ sucesso: false, mensagem: 'Resposta inválida do servidor.' }));
+        if (!resposta.ok || !dados.sucesso) throw new Error(dados.mensagem || 'Não foi possível excluir.');
+        await recarregar();
+        avisarOutrasAbas('movimentacao');
+        return true;
+    }
+
+    diaLista.addEventListener('click', async event => {
+        const editar = event.target.closest('[data-editar-mov]');
+        const excluir = event.target.closest('[data-excluir-mov]');
+        if (editar) {
+            const mov = buscarMov(editar.dataset.editarMov);
+            if (mov) abrirModal(isoDia(mov.dia), mov);
+        } else if (excluir) {
+            excluir.disabled = true;
+            try { await excluirMov(excluir.dataset.excluirMov); }
+            catch (erro) { alert(erro.message); }
+            finally { excluir.disabled = false; }
+        }
+    });
+
+    btnExcluirMov.addEventListener('click', async () => {
+        if (!movId.value) return;
+        btnExcluirMov.disabled = true;
+        try { if (await excluirMov(movId.value)) fecharModal(); }
+        catch (erro) { movErro.textContent = erro.message; }
+        finally { btnExcluirMov.disabled = false; }
     });
 
     /* ---------- Atualização automática ---------- */

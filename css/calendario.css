@@ -767,7 +767,7 @@ body {
 .day_totals { display: flex; gap: 14px; font-size: 15px; font-weight: 700; }
 .day_list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
 .day_item {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px;
     padding: 12px 14px;
     border: 1px solid var(--lg-border, rgba(255, 255, 255, .10));
     border-radius: 14px;
@@ -814,7 +814,8 @@ body {
     font-family: inherit; font-size: 15px;
     color-scheme: dark;
 }
-.mov_modal_box select option { color: #0A2540; }
+.mov_modal_box select option { background-color: #0E1A2E; color: #F6F9FF; }
+html.claro .mov_modal_box select option { background-color: #FFFFFF; color: #0A2540; }
 .mov_modal_box input:focus,
 .mov_modal_box select:focus { outline: 2px solid #16E28A; outline-offset: 1px; }
 .mov_error { min-height: 18px; margin: 4px 0 0; color: #FF6B81; font-size: 13px; }
@@ -856,3 +857,52 @@ html.claro .calendar_day .day_out, html.claro .day_totals .negative, html.claro 
 html.claro .sync_button span, html.claro .calendar_day .day_number, html.claro .calendar_day .day_count { color: inherit !important; }
 html.claro .calendar_day.today .day_number { color: #06150F !important; }
 .calendar_day:not(.selected) { box-shadow: none !important; }
+
+/* ---------- Editar / excluir movimentações ---------- */
+.day_item_actions { display: flex; align-items: center; gap: 4px; }
+.day_item_actions.locked { width: 34px; justify-content: center; opacity: .45; }
+.day_item_actions.locked .material-icons { font-size: 18px; }
+.day_item_btn {
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    padding: 0;
+    border: 1px solid transparent; border-radius: 10px;
+    background: rgba(255, 255, 255, .06);
+    color: inherit; cursor: pointer;
+    box-shadow: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.day_item_btn .material-icons { font-size: 18px; }
+.day_item_btn:hover,
+.day_item_btn:focus-visible { background: rgba(22, 226, 138, .14); border-color: rgba(22, 226, 138, .4); color: #16E28A; transform: none; }
+.day_item_btn.danger:hover,
+.day_item_btn.danger:focus-visible { background: rgba(255, 71, 87, .14); border-color: rgba(255, 71, 87, .4); color: #FF6B81; }
+.day_item_btn:disabled { opacity: .5; cursor: wait; }
+
+.mov_delete {
+    width: 100%;
+    justify-content: center;
+    background: transparent !important;
+    border: 1px solid rgba(255, 71, 87, .45) !important;
+    color: #FF6B81 !important;
+    box-shadow: none !important;
+}
+.mov_delete:hover { background: rgba(255, 71, 87, .12) !important; }
+.mov_delete.hidden { display: none !important; }
+
+html.claro .day_item_btn { background: rgba(10, 37, 64, .06); }
+html.claro .day_item_btn:hover,
+html.claro .day_item_btn:focus-visible { color: #0B9F62; }
+html.claro .day_item_btn.danger:hover,
+html.claro .day_item_btn.danger:focus-visible,
+html.claro .mov_delete { color: #E03140 !important; }
+
+@media (max-width: 520px) {
+    .day_item { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .day_item_actions { grid-column: 2 / -1; justify-content: flex-end; }
+}
+
+/* Dias futuros: clicáveis (lançamentos agendados), apenas com visual mais leve. */
+.calendar_day.future { opacity: .78; border-style: dashed; cursor: pointer; }
+.calendar_day.future:hover,
+.calendar_day.future.selected { opacity: 1; }

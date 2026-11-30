@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../back-end/seguranca.php';
-require_once __DIR__ . '/../conexao.php';
+require_once __DIR__ . '/planos-helper.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -71,6 +71,19 @@ $novoStatus = $statusPorEvento[$evento];
  * ---------------------------------------------------------------- */
 try {
     $pdo = afdeDb();
+    asaasGarantirSchema($pdo);
+
+    if ($novoStatus === 'pago' || $novoStatus === 'confirmado') {
+        // Pix/boleto recebido ou cartão confirmado: ativa o plano (idempotente, confere valor).
+        $resultado = afdeConfirmarPagamento($pdo, $idPagamento, (float) ($pagamento['value'] ?? 0));
+        if ($resultado === 'order_not_found') {
+            error_log("[webhooks-asaas] Pedido não encontrado para o pagamento $idPagamento");
+        }
+        http_response_code(200);
+        echo json_encode(['status' => $resultado]);
+        exit;
+    }
+
     $pdo->beginTransaction();
 
     // Trava a linha do pedido para evitar processamento duplicado
@@ -91,39 +104,7 @@ try {
         exit;
     }
 
-    if ($novoStatus === 'pago') {
-        // Idempotência: o Asaas pode reenviar o mesmo evento
-        if ($pedido['status'] === 'pago') {
-            $pdo->commit();
-            http_response_code(200);
-            echo json_encode(['status' => 'already_processed']);
-            exit;
-        }
-
-        // Confere o valor pago contra o valor do pedido
-        $valorPago = (float) ($pagamento['value'] ?? 0);
-        if (abs($valorPago - (float) $pedido['valor']) > 0.01) {
-            $pdo->rollBack();
-            error_log("[webhooks-asaas] Valor divergente no pedido {$pedido['id']}: esperado {$pedido['valor']}, recebido $valorPago");
-            http_response_code(200);
-            echo json_encode(['status' => 'amount_mismatch']);
-            exit;
-        }
-
-        $up = $pdo->prepare("UPDATE pedidos SET status = 'pago', pago_em = NOW() WHERE id = ?");
-        $up->execute([$pedido['id']]);
-
-        // ----------------------------------------------------------
-        $dias = str_ends_with((string) $pedido['plano'], '_anual') ? 365 : 30;
-        $planoAtivo = str_starts_with((string) $pedido['plano'], 'premium_pro_') ? 'premium_pro' : 'premium';
-        $ativar = $pdo->prepare(
-            "UPDATE usuarios
-                SET plano_atual = ?,
-                    plano_expira_em = DATE_ADD(GREATEST(COALESCE(plano_expira_em, NOW()), NOW()), INTERVAL " . (int) $dias . " DAY)
-              WHERE id = ?"
-        );
-        $ativar->execute([$planoAtivo, $pedido['usuario_id']]);
-    } else {
+    {
         // Nunca rebaixa um pedido já pago, exceto em reembolso
         if ($pedido['status'] === 'pago' && $novoStatus !== 'reembolsado') {
             $pdo->commit();
@@ -149,10 +130,10 @@ try {
             foreach ($stAtivos->fetchAll() as $pedidoPago) {
                 $pagoEm = new DateTimeImmutable((string) $pedidoPago['pago_em']);
                 $inicio = $expiraEm !== null && $expiraEm > $pagoEm ? $expiraEm : $pagoEm;
-                $dias = str_ends_with((string) $pedidoPago['plano'], '_anual') ? 365 : 30;
+                $dias = afdeDiasDoPedido((string) $pedidoPago['plano']);
                 $expiraEm = $inicio->modify('+' . $dias . ' days');
                 if ($expiraEm > $agora) {
-                    $planoAtivo = str_starts_with((string) $pedidoPago['plano'], 'premium_pro_') ? 'premium_pro' : 'premium';
+                    $planoAtivo = afdePlanoAtivoDoPedido((string) $pedidoPago['plano']);
                 }
             }
             if ($expiraEm === null || $expiraEm <= $agora) {

@@ -20,6 +20,7 @@ if (!isset($planos[$planoId][$ciclo])) {
 
 try {
     $db = afdeDb();
+    asaasGarantirSchema($db);
     $st = $db->prepare('SELECT nome, email, telefone FROM usuarios WHERE id = ? LIMIT 1');
     $st->execute([$usuarioId]);
     $usuario = $st->fetch();

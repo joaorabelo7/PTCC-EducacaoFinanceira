@@ -34,6 +34,19 @@ try {
     $inicio = $dataCriacao->modify('first day of this month')->setTime(0, 0);
     $agora = new DateTimeImmutable('now', $timezone);
 
+    // Lançamentos podem ser feitos em datas anteriores à criação da conta:
+    // o histórico começa no que vier primeiro (criação da conta ou lançamento mais antigo).
+    $stmtPrimeiro = $pdo->prepare('SELECT MIN(data_criacao) FROM movimentacoes WHERE usuario_id = ?');
+    $stmtPrimeiro->execute([$usuarioId]);
+    $primeiroLancamento = $stmtPrimeiro->fetchColumn();
+    if ($primeiroLancamento) {
+        $inicioLancamentos = (new DateTimeImmutable((string) $primeiroLancamento, $timezone))
+            ->modify('first day of this month')->setTime(0, 0);
+        if ($inicioLancamentos < $inicio) {
+            $inicio = $inicioLancamentos;
+        }
+    }
+
     $stmt = $pdo->prepare(<<<'SQL'
         SELECT
             ano,

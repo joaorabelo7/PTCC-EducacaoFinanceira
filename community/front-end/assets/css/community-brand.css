@@ -137,3 +137,623 @@ html:not(.claro) body.community-native-page .notification-badge,html:not(.claro)
 html:not(.claro) body.community-native-page .notification-badge,html:not(.claro) body.community-native-page .notification-item.unread,html:not(.claro) body.community-native-page .call-placeholder,html:not(.claro) body.community-native-page .friend-item:hover,html:not(.claro) body.community-native-page .friend-item.selected,html:not(.claro) body.community-native-page .attachment-button:hover{background:rgba(22,226,138,.10)!important;border-color:rgba(22,226,138,.34)!important}
 html:not(.claro) body.community-native-page .notification-avatar,html:not(.claro) body.community-native-page .friend-avatar{background:linear-gradient(135deg,#16E28A,#0DB873)!important;color:#06150F!important}
 html:not(.claro) body.community-native-page .orbit,html:not(.claro) body.community-native-page .orbit-a,html:not(.claro) body.community-native-page .orbit-b{border-color:rgba(22,226,138,.34)!important}
+
+/* ============================================================
+   STORIES — itens são <button>; anula os estilos globais de botão
+   (borda, sombra, hover e efeitos do liquid-glass) e prende a mídia no círculo
+   ============================================================ */
+body.community-native-page .stories-row {
+  gap: 18px;
+  align-items: flex-start;
+  padding: 6px 4px 14px;
+}
+body.community-native-page .stories-row .story-item,
+body.community-native-page .stories-row .story-item:hover,
+body.community-native-page .stories-row .story-item:focus,
+body.community-native-page .stories-row .story-item.lg-magnetic-active {
+  flex: 0 0 84px;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 !important;
+  margin: 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  overflow: visible;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.community-native-page .stories-row .story-item::before,
+body.community-native-page .stories-row .story-item::after,
+body.community-native-page .stories-row .story-item > :not(.story-ring):not(small) {
+  display: none !important;
+}
+body.community-native-page .stories-row .story-ring {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  padding: 3px;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50% !important;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+body.community-native-page .stories-row .story-item:hover .story-ring,
+body.community-native-page .stories-row .story-item:focus-visible .story-ring {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(22, 226, 138, .25);
+}
+body.community-native-page .stories-row .story-ring > img,
+body.community-native-page .stories-row .story-ring > video,
+body.community-native-page .stories-row .story-ring > .story-placeholder {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none;
+  display: block;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 3px solid #0E1626;
+}
+body.community-native-page .stories-row .story-add .story-ring {
+  display: grid;
+  place-items: center;
+  border: 0 !important;
+}
+body.community-native-page .stories-row .story-add .story-ring > span {
+  font-size: 30px;
+  line-height: 1;
+  color: #06150F;
+}
+body.community-native-page .stories-row .story-item small {
+  max-width: 84px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #B9C2D0;
+}
+html.claro body.community-native-page .stories-row .story-ring > img,
+html.claro body.community-native-page .stories-row .story-ring > video,
+html.claro body.community-native-page .stories-row .story-ring > .story-placeholder {
+  border-color: #FFFFFF;
+}
+html.claro body.community-native-page .stories-row .story-item small {
+  color: #475569;
+}
+
+/* ============================================================
+   MENSAGENS — atalhos para conversar com quem você segue
+   ============================================================ */
+body.community-native-page .following-filter {
+  width: 100%;
+  margin: 2px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+body.community-native-page .friend-list-following {
+  max-height: 320px;
+}
+body.community-native-page .friend-item .friend-chat-cta {
+  flex-shrink: 0;
+  color: #16E28A;
+  border-color: rgba(22, 226, 138, .35);
+  opacity: .85;
+  transition: opacity .2s ease, background .2s ease;
+}
+body.community-native-page .friend-item:hover .friend-chat-cta,
+body.community-native-page .friend-item.selected .friend-chat-cta {
+  opacity: 1;
+  background: rgba(22, 226, 138, .12);
+}
+body.community-native-page .friend-item .presence-dot {
+  flex: 0 0 7px;
+}
+body.community-native-page .post-head .post-message-btn {
+  margin-left: 6px;
+  color: #16E28A;
+  border-color: rgba(22, 226, 138, .35);
+}
+body.community-native-page .post-head .post-message-btn:hover {
+  background: rgba(22, 226, 138, .12);
+}
+html.claro body.community-native-page .friend-item .friend-chat-cta,
+html.claro body.community-native-page .post-head .post-message-btn {
+  color: #0DB873;
+}
+
+/* ============================================================
+   CHAT DOCK — botão flutuante "Conversas" (canto inferior esquerdo;
+   o direito é usado pela acessibilidade e pelo chatbot)
+   ============================================================ */
+body.community-native-page .chat-dock {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+body.community-native-page .chat-dock-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px !important;
+  border: 1px solid rgba(22, 226, 138, .6) !important;
+  background: linear-gradient(110deg, #16E28A, #0DB873) !important;
+  color: #06150F !important;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35), 0 0 0 4px rgba(22, 226, 138, .12) !important;
+}
+body.community-native-page .chat-dock-panel {
+  width: min(340px, calc(100vw - 40px));
+  max-height: min(70vh, 480px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(196, 224, 255, .20);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(22, 36, 62, .97), rgba(10, 18, 34, .97));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+body.community-native-page .chat-dock-panel.hidden { display: none !important; }
+body.community-native-page .chat-dock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 8px;
+}
+body.community-native-page .chat-dock-head strong { font-size: 17px; color: #F6F9FF; }
+body.community-native-page .chat-dock-close {
+  width: 32px; height: 32px;
+  border: 0 !important; box-shadow: none !important;
+  background: transparent !important;
+  color: #9DA9BB; font-size: 24px; line-height: 1;
+}
+body.community-native-page .chat-dock-filter {
+  margin: 0 14px 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+body.community-native-page .chat-dock-list {
+  overflow-y: auto;
+  padding: 4px 8px 10px;
+  display: grid;
+  gap: 4px;
+}
+body.community-native-page .chat-dock-item,
+body.community-native-page .chat-dock-item:hover {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 10px;
+  text-align: left;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: inherit;
+}
+body.community-native-page .chat-dock-item:hover,
+body.community-native-page .chat-dock-item.selected {
+  background: rgba(22, 226, 138, .09) !important;
+  border-color: rgba(22, 226, 138, .28) !important;
+}
+body.community-native-page .chat-dock-item .friend-avatar { position: relative; }
+body.community-native-page .chat-dock-item .friend-avatar .presence-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px; height: 10px;
+  border: 2px solid #0E1A2E;
+}
+body.community-native-page .chat-dock-item .friend-copy strong { font-size: 15px; color: #F6F9FF; }
+body.community-native-page .chat-dock-item .friend-copy small { font-size: 13px; color: #9DA9BB; }
+
+html.claro body.community-native-page .chat-dock-panel {
+  background: rgba(255, 255, 255, .97);
+  border-color: rgba(31, 65, 105, .16);
+  box-shadow: 0 24px 60px rgba(42, 72, 100, .2);
+}
+html.claro body.community-native-page .chat-dock-head strong,
+html.claro body.community-native-page .chat-dock-item .friend-copy strong { color: #0A2540; }
+html.claro body.community-native-page .chat-dock-item .friend-copy small { color: #475569; }
+html.claro body.community-native-page .chat-dock-item .friend-avatar .presence-dot { border-color: #FFFFFF; }
+
+@media (max-width: 600px) {
+  body.community-native-page .chat-dock { left: 12px; bottom: 12px; }
+  body.community-native-page .chat-dock-button { padding: 11px 15px; font-size: 14px; }
+}
+
+/* ============================================================
+   VISUALIZADOR DE STORY — acima da navbar (z-index 9999) e sempre
+   cabendo na tela: a mídia encolhe para caber cabeçalho, legenda e botões.
+   ============================================================ */
+body.community-native-page #story-viewer {
+  z-index: 100000;
+  padding: 12px;
+}
+body.community-native-page .story-view-card {
+  width: min(94vw, 440px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 14px;
+  overflow: hidden;
+}
+body.community-native-page .story-view-card > .modal-close {
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, .45) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  z-index: 3;
+}
+body.community-native-page #story-view-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Cabeçalho: nome + data, com espaço para o botão fechar */
+body.community-native-page #story-view-content .story-author {
+  padding: 2px 44px 2px 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body.community-native-page #story-view-content > .eyebrow {
+  margin: 2px 0 10px;
+  font-size: 12px;
+  letter-spacing: .4px;
+  text-transform: none;
+}
+/* Mídia ocupa o espaço que sobrar, sem estourar o card */
+body.community-native-page #story-view-content > img,
+body.community-native-page #story-view-content > video {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #040507;
+}
+body.community-native-page #story-view-content .story-view-caption {
+  flex-shrink: 0;
+  padding: 8px 4px 0;
+  font-size: 14px;
+}
+body.community-native-page #story-view-content .story-view-caption:empty { display: none; }
+body.community-native-page #story-view-content .content-location {
+  flex-shrink: 0;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+/* Botões dentro do card, quebrando linha se faltar espaço */
+body.community-native-page #story-view-content .story-nav {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(196, 224, 255, .12);
+}
+body.community-native-page #story-view-content .story-nav button {
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 10px !important;
+}
+body.community-native-page #story-view-content .story-nav [data-report-story],
+body.community-native-page #story-view-content .story-nav [data-delete-story] {
+  flex-basis: 100%;
+  order: 10;
+}
+html.claro body.community-native-page .story-view-card { background: #FFFFFF !important; }
+html.claro body.community-native-page #story-view-content .story-nav { border-top-color: rgba(10, 37, 64, .12); }
+
+/* ============================================================
+   CARROSSEL — imagem inteira, sem corte e sem espaço vazio.
+   Antes: o quadro tinha proporção 4/4.7 (alto) e a imagem era forçada
+   a 420px com object-fit: cover → foto cortada + sobra vazia embaixo.
+   ============================================================ */
+body.community-native-page .visual-card .visual-media,
+body.community-native-page .carousel-rail .visual-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: min(72vh, 680px);
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.community-native-page .visual-card .visual-media img,
+body.community-native-page .carousel-rail .visual-media img {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none;
+  object-fit: contain !important;
+  object-position: center;
+  display: block;
+}
+body.community-native-page .visual-card .visual-media video,
+body.community-native-page .carousel-rail .visual-media video {
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: contain;
+}
+/* Setas e contador ficam centralizados verticalmente no quadro da imagem */
+body.community-native-page .visual-media .carousel-nav {
+  inset: 50% 10px auto;
+  z-index: 2;
+}
+body.community-native-page .visual-media .carousel-nav button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, .55) !important;
+  border: 1px solid rgba(255, 255, 255, .25) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  font-size: 18px;
+}
+body.community-native-page .visual-media .carousel-count { z-index: 2; }
+@media (max-width: 600px) {
+  body.community-native-page .visual-card .visual-media,
+  body.community-native-page .carousel-rail .visual-media { max-height: 70vh; }
+}
+
+/* ===== Curtir publicações de texto + botões fixos de publicar ===== */
+.post-foot .post-like-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:6px 14px; border-radius:999px;
+  background:transparent !important; box-shadow:none !important; transform:none !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  color:inherit; font:inherit; font-weight:700; font-size:15px; cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+.post-foot .post-like-btn:hover{ border-color:#ff7a8a !important; color:#ff7a8a; }
+.post-foot .post-like-btn.active{ color:#ff5c74; border-color:rgba(255,92,116,.55) !important; background:rgba(255,92,116,.12) !important; }
+.post-foot .post-like-btn .post-like-icon{ font-size:18px; line-height:1; transition:transform .2s ease; }
+.post-foot .post-like-btn.active .post-like-icon{ transform:scale(1.15); }
+.post-foot .post-like-btn:disabled{ opacity:.6; cursor:wait; }
+html.claro .post-foot .post-like-btn{ border-color:rgba(0,0,0,.18) !important; }
+html.claro .post-foot .post-like-btn.active{ color:#d81b45; border-color:rgba(216,27,69,.45) !important; background:rgba(216,27,69,.08) !important; }
+
+.hero-actions{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.section-heading-actions{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:flex-end; }
+
+/* Barra fixa para criar carrossel, reel, vídeo e story na aba Postagens */
+.posts-create-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:14px 0; }
+.posts-create-bar > span{ font-weight:700; font-size:14px; opacity:.75; margin-right:4px; }
+.posts-create-bar .outline-btn{ font-size:15px; padding:9px 16px; border-radius:11px; }
+
+/* ============================================================
+   VISUALIZADOR DE VÍDEO (vídeo completo) — acima da navbar e
+   sempre cabendo na tela: vídeo em cima, informações e comentários
+   rolam por baixo, campo de comentário fixo no rodapé.
+   ============================================================ */
+body.community-native-page #video-viewer {
+  z-index: 100000;
+  padding: 12px;
+}
+body.community-native-page .video-viewer-dialog {
+  width: min(96vw, 960px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+body.community-native-page .video-viewer-dialog > .modal-close {
+  position: absolute;
+  float: none;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,.6) !important;
+  border: 1px solid rgba(255,255,255,.2) !important;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: none !important;
+}
+body.community-native-page .video-viewer-dialog > video {
+  flex: 0 1 auto;
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  max-height: 55dvh;
+  min-height: 160px;
+  background: #000;
+  object-fit: contain;
+  border-radius: 18px 18px 0 0;
+}
+body.community-native-page .video-viewer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 22px 18px;
+  overflow: hidden;
+}
+body.community-native-page .video-viewer-body h2 { margin: 0 44px 4px 0; font-size: 22px; }
+body.community-native-page .video-viewer-description { margin: 8px 0 0; max-height: 4.6em; overflow: auto; }
+body.community-native-page .video-viewer-actions { padding: 10px 0 12px; }
+body.community-native-page .video-viewer-body h3 { margin: 12px 0 6px; }
+body.community-native-page #video-comments {
+  flex: 1 1 auto;
+  min-height: 60px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+body.community-native-page #comment-form {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+body.community-native-page #comment-form input { flex: 1; min-width: 0; }
+body.community-native-page #comment-form .primary-btn { flex: 0 0 auto; }
+@media (max-width: 640px) {
+  body.community-native-page .video-viewer-dialog > video { max-height: 38vh; max-height: 38dvh; }
+  body.community-native-page .video-viewer-body { padding: 12px 14px 14px; }
+}
+
+/* ============================================================
+   REVISÃO GERAL DE CSS DA COMUNIDADE
+   ============================================================ */
+
+/* 1) O CSS global do site aplica "section { padding:70px 20px }".
+      Na comunidade isso criava buracos e empurrava painéis internos. */
+body.community-native-page section.page-section { padding: 18px 0 0; }
+body.community-native-page section.chat-panel,
+body.community-native-page section.group-room { padding: 0; }
+body.community-native-page section.reel-comments-panel { padding: 14px; }
+body.community-native-page .page-section > .section-heading:first-child,
+body.community-native-page .page-section > .hero-card:first-child { margin-top: 0; }
+
+/* 2) Botões de texto ("Ver vídeos e reels", "Ver grupos", "Pular apresentação"):
+      o estilo global de <button> colocava uma borda colada no texto. */
+body.community-native-page .text-btn,
+body.community-native-page .tour-skip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  font-weight: 700; line-height: 1.2; white-space: nowrap;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+body.community-native-page .text-btn:hover,
+body.community-native-page .tour-skip:hover {
+  background: rgba(22,226,138,.10) !important;
+  border-color: rgba(22,226,138,.35) !important;
+}
+body.community-native-page .tour-skip { color: var(--lg-muted, #9aa4b5); font-weight: 600; }
+
+/* Cabeçalhos de seção: título à esquerda, ações alinhadas ao centro à direita */
+body.community-native-page .section-heading { align-items: center; gap: 12px; flex-wrap: wrap; }
+body.community-native-page .section-heading-actions { gap: 8px; }
+
+/* 3) Botões pequenos dos cards (Mensagem, Bloquear, Denunciar, Apagar, Participar):
+      mesma altura, mesmo raio e alinhados na mesma linha. */
+body.community-native-page .post-head { align-items: center; gap: 10px; flex-wrap: wrap; }
+body.community-native-page .post-head .post-meta { flex: 1 1 160px; min-width: 0; }
+body.community-native-page .post-head .post-meta small { overflow-wrap: anywhere; }
+body.community-native-page .post-head > button { align-self: center !important; }
+body.community-native-page .post-head .post-message-btn { margin-left: auto; }
+body.community-native-page .post-head .post-message-btn + .content-block { margin-left: 0; }
+body.community-native-page .content-block,
+body.community-native-page .content-report,
+body.community-native-page .delete-message,
+body.community-native-page .post-head .friend-action,
+body.community-native-page .community-card .join-community {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 32px; padding: 0 12px !important;
+  border-radius: 9px;
+  line-height: 1; white-space: nowrap;
+  box-shadow: none !important; transform: none !important;
+  vertical-align: middle;
+}
+body.community-native-page .community-card .join-community { font-size: 14px; }
+body.community-native-page .community-card p:has(> .join-community) {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0;
+}
+
+/* 4) Rodapé do post: curtir e "Comunidade" alinhados */
+body.community-native-page .post-foot { align-items: center; gap: 14px; flex-wrap: wrap; }
+body.community-native-page .post-foot b { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 5) Mensagens: a linha "Novos seguidores" estourava com barra de rolagem lateral */
+body.community-native-page .friends-panel { min-width: 0; }
+body.community-native-page .friend-item { flex-wrap: wrap; row-gap: 8px; overflow: visible; }
+body.community-native-page .friend-item .friend-copy { flex: 1 1 80px; min-width: 0; }
+body.community-native-page .friend-item .friend-copy strong,
+body.community-native-page .friend-item .friend-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+body.community-native-page .friend-list,
+body.community-native-page .friend-results { overflow-x: hidden; }
+body.community-native-page .friend-item .friend-action {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 10px !important;
+  border-radius: 8px; white-space: nowrap; box-shadow: none !important; transform: none !important;
+}
+
+/* 6) Abas de postagens: tirava uma moldura dentro da outra */
+body.community-native-page .posts-tabs {
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0;
+}
+
+@media (max-width: 640px) {
+  body.community-native-page .section-heading-actions { width: 100%; justify-content: flex-start; }
+}
+
+/* CARROSSEL (correção): as imagens ficam dentro de .carousel-track, que não tinha altura.
+   Sem isso o height:100% da imagem não valia e ela era cortada pelo quadro. */
+body.community-native-page .visual-media .carousel-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+body.community-native-page .visual-media .carousel-track > img.carousel-slide {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
+body.community-native-page .visual-media .carousel-track > img.carousel-slide.hidden { display: none !important; }
