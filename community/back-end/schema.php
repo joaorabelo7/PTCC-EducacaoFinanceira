@@ -26,6 +26,28 @@ function comunidade_garantir_colunas_moderacao(PDO $pdo): void
     if (!(int)$check->fetchColumn()) $pdo->exec("ALTER TABLE comunidade_denuncias ADD COLUMN status ENUM('pending','kept','hidden','removed') NOT NULL DEFAULT 'pending', ADD COLUMN revisado_por INT NULL, ADD COLUMN revisado_em TIMESTAMP NULL DEFAULT NULL, ADD KEY idx_denuncias_status (status)");
 }
 
+/** Tabela de curtidas dos posts de texto. Sem chave estrangeira de propósito:
+ *  bancos importados podem ter tipos de coluna diferentes e a falha não pode derrubar a comunidade. */
+function comunidade_garantir_tabela_curtidas(PDO $pdo): bool
+{
+    static $ok = null;
+    if ($ok !== null) return $ok;
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS comunidade_curtidas_publicacoes (
+            publicacao_id BIGINT NOT NULL,
+            usuario_id BIGINT NOT NULL,
+            criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (publicacao_id, usuario_id),
+            KEY idx_curtidas_publicacoes_usuario (usuario_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        $ok = true;
+    } catch (Throwable $e) {
+        error_log('[comunidade_curtidas] ' . $e->getMessage());
+        $ok = false;
+    }
+    return $ok;
+}
+
 const COMUNIDADE_TERMOS_VERSAO = '2026-10-21';
 function comunidade_garantir_tabela_termos(PDO $pdo): void
 {

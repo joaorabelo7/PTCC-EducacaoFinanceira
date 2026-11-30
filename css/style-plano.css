@@ -591,3 +591,95 @@ html.escuro .planos-page {
   background: currentColor;
   box-shadow: 0 0 0 3px rgba(6,59,50,.10);
 }
+/* ============================================================
+   Plano atual, estados do pagamento Pix e ajustes do modal
+   ============================================================ */
+.plano-status {
+  display: table;
+  margin: 0 auto 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: .95rem;
+  color: #dbe6f3;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+.plano-status.pago { color: #c9ffe6; background: rgba(22, 226, 138, .14); border-color: rgba(22, 226, 138, .4); }
+.plano-status strong { color: #fff; }
+
+.plano-card.atual { outline: 2px solid var(--pl-accent); outline-offset: -2px; }
+.plano-tag.plano-tag-atual { background: var(--pl-accent); color: #062a1a; }
+.btn-plano.desativado {
+  cursor: default;
+  opacity: .75;
+  pointer-events: none;
+}
+
+.modal-compra { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.mc-erro {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: .92rem;
+  color: #ffb4b4;
+  background: rgba(255, 90, 90, .1);
+  border: 1px solid rgba(255, 90, 90, .35);
+}
+html.claro .mc-erro { color: #a61b1b; background: #fff1f1; }
+.mc-resultado { text-align: center; }
+.mc-resultado h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.mc-resultado label { display: block; margin: 10px 0 6px; font-weight: 600; text-align: left; }
+.mc-resultado textarea {
+  width: 100%;
+  resize: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: .82rem/1.4 ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  color: inherit;
+  background: rgba(0, 0, 0, .18);
+  border: 1px solid var(--pl-border);
+}
+.mc-resultado .btn-plano { margin-top: 10px; }
+.mc-qr {
+  display: block;
+  width: 100%;
+  max-width: 230px;
+  margin: 14px auto;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+}
+.mc-qr[hidden] { display: none; }
+.mc-aguardando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  font-size: .92rem;
+  opacity: .85;
+}
+.mc-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 226, 138, .25);
+  border-top-color: var(--pl-accent);
+  animation: mc-girar .8s linear infinite;
+}
+@keyframes mc-girar { to { transform: rotate(360deg); } }
+.mc-sucesso { padding: 10px 0; }
+.mc-sucesso-icone {
+  width: 64px;
+  height: 64px;
+  margin: 4px auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 32px;
+  font-weight: 800;
+  color: #062a1a;
+  background: var(--pl-accent);
+  box-shadow: 0 0 30px rgba(22, 226, 138, .45);
+}

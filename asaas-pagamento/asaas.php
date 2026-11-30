@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/seguranca.php';
-require_once __DIR__ . '/../conexao.php';
+require_once __DIR__ . '/planos-helper.php';
 
 function responderJson(int $status, array $dados): void
 {
@@ -40,7 +40,7 @@ function afdePlanos(): array
     ];
 }
 
-function asaasRequest(string $metodo, string $caminho, ?array $dados = null): array
+function asaasRequest(string $metodo, string $caminho, ?array $dados = null, int $timeout = 30): array
 {
     $apiKey = afdeConfig('ASAAS_API_KEY', '');
     $base = rtrim(afdeConfig('ASAAS_BASE_URL', 'https://api-sandbox.asaas.com/v3'), '/');
@@ -55,7 +55,7 @@ function asaasRequest(string $metodo, string $caminho, ?array $dados = null): ar
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 10,
-        CURLOPT_TIMEOUT => 30,
+        CURLOPT_TIMEOUT => max(5, $timeout),
         CURLOPT_CUSTOMREQUEST => strtoupper($metodo),
         CURLOPT_HTTPHEADER => [
             'Content-Type: application/json',
@@ -137,7 +137,7 @@ function criarCobrancaAsaas(string $customerId, float $valor, string $vencimento
     ]);
 }
 
-function buscarQrCodePix(string $paymentId): array
+function buscarQrCodePix(string $paymentId, int $timeout = 12): array
 {
-    return asaasRequest('GET', '/payments/' . rawurlencode($paymentId) . '/pixQrCode');
+    return asaasRequest('GET', '/payments/' . rawurlencode($paymentId) . '/pixQrCode', null, $timeout);
 }

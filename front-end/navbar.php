@@ -199,6 +199,12 @@ if (isset($_SESSION['id'])) {
             </li>
 
 
+            <!-- PLANOS -->
+            <li>
+                <a href="planos.php">
+                    Planos
+                </a>
+            </li>
             <!-- ADMIN -->
 
             <?php if ($isAdmin): ?>

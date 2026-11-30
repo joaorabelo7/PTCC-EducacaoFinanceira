@@ -26,7 +26,7 @@ try {
     <meta charset="UTF-8">
     <title>Dashboard Financeiro</title>
     <link rel="stylesheet" href="../css/style.css?v=104">
-    <link rel="stylesheet" href="../css/investimentos.css?v=3">
+    <link rel="stylesheet" href="../css/investimentos.css?v=4">
     <link rel="icon" type="image/png" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/liquid-glass.css?v=111">
 
@@ -132,7 +132,7 @@ try {
         <div class="tipos_grid_variavel">
             <div class="tipo_card_variavel">
                 <div class="tipo_icon_variavel">
-                    <img src="img/acoes.png" alt="Ações">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
                 </div>
                 <h3>Ações</h3>
                 <p class="tipo_desc_variavel">Frações de empresas negociadas na Bolsa. Você vira sócio.</p>
@@ -146,7 +146,7 @@ try {
 
             <div class="tipo_card_variavel">
                 <div class="tipo_icon_variavel">
-                    <img src="img/fiis.png" alt="FIIs">
+                    <i class="fa-solid fa-building" aria-hidden="true"></i>
                 </div>
                 <h3>Fundos Imobiliários</h3>
                 <p class="tipo_desc_variavel">Invista em imóveis sem comprar propriedades físicas.</p>
@@ -160,7 +160,7 @@ try {
 
             <div class="tipo_card_variavel">
                 <div class="tipo_icon_variavel">
-                    <img src="img/etfs.png" alt="ETFs">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
                 </div>
                 <h3>ETFs</h3>
                 <p class="tipo_desc_variavel">Fundos que replicam índices como Ibovespa e S&P500.</p>
@@ -174,7 +174,7 @@ try {
 
             <div class="tipo_card_variavel">
                 <div class="tipo_icon_variavel">
-                    <img src="img/bdr.png" alt="BDRs">
+                    <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
                 </div>
                 <h3>BDRs</h3>
                 <p class="tipo_desc_variavel">Invista em empresas internacionais sem sair do Brasil.</p>

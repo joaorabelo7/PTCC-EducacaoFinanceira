@@ -63,7 +63,8 @@ if (mb_strlen($descricao) > 255) {
     movimentacaoErro('A descrição é muito longa (máximo 255 caracteres).', $respostaJson);
 }
 
-// Data escolhida pelo usuário (AAAA-MM-DD). Não pode ser futura nem anterior à criação da conta.
+// Data escolhida pelo usuário (AAAA-MM-DD). Qualquer dia é aceito (passado ou futuro),
+// dentro da faixa 2000–2100 que o calendário consegue exibir.
 $fuso = new DateTimeZone('America/Sao_Paulo');
 $agora = new DateTimeImmutable('now', $fuso);
 $dataMovimentacao = $agora;
@@ -73,14 +74,8 @@ if ($dataInformada !== '') {
     if (!$dia || $dia->format('Y-m-d') !== $dataInformada) {
         movimentacaoErro('Informe uma data válida.', $respostaJson);
     }
-    if ($dia > $agora) {
-        movimentacaoErro('A data da movimentação não pode ser no futuro.', $respostaJson);
-    }
-    $stmtCriacao = $pdo->prepare('SELECT DATE(data_criacao) FROM usuarios WHERE id = ?');
-    $stmtCriacao->execute([$usuario_id]);
-    $criacaoConta = (string) $stmtCriacao->fetchColumn();
-    if ($criacaoConta !== '' && $dataInformada < $criacaoConta) {
-        movimentacaoErro('A data não pode ser anterior à criação da sua conta.', $respostaJson);
+    if ($dataInformada < '2000-01-01' || $dataInformada > '2100-12-31') {
+        movimentacaoErro('Escolha uma data entre 2000 e 2100.', $respostaJson);
     }
     // Mesmo dia de hoje: mantém o horário atual; dias anteriores ficam ao meio-dia.
     $dataMovimentacao = $dia->format('Y-m-d') === $agora->format('Y-m-d') ? $agora : $dia->setTime(12, 0);

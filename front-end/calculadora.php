@@ -3,12 +3,7 @@ require_once __DIR__ . '/../back-end/seguranca.php';
 iniciar_sessao_segura();
 require_once("../back-end/conexao.php");
 
-if (!isset($_SESSION['id'])) {
-    header("Location: ../front-end/login.php");
-    exit();
-}
-
-$usuario_id = $_SESSION['id'];
+// Calculadora aberta ao público: não exige login.
 
 // valores padrão (evita erro quando abre a página)
 $valor_inicial = 0;
@@ -59,7 +54,7 @@ if (isset($_SESSION['id'])) {
 <head>
   <meta charset="UTF-8">
   <title>Dashboard Financeiro</title>
-  <link rel="stylesheet" href="../css/calculadora.css?v=2">
+  <link rel="stylesheet" href="../css/calculadora.css?v=3">
   <link rel="icon" type="image/png" href="../img/favicon.png">
     <link rel="stylesheet" href="../css/liquid-glass.css?v=111">
 

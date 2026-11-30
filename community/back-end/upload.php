@@ -83,8 +83,8 @@ function api_store_upload(array $file, string $folder, string $kind): string
 {
     $tmp = (string)($file['tmp_name'] ?? ''); $size = (int)($file['size'] ?? 0);
     if ($tmp === '' || !is_uploaded_file($tmp) || $size <= 0) throw new SunsetUploadException('O arquivo enviado é inválido ou está vazio.');
-    $isVideo = $kind === 'video'; $isAudio = $kind === 'audio'; $maxBytes = $isVideo ? 100 * 1024 * 1024 : ($isAudio ? 20 * 1024 * 1024 : 8 * 1024 * 1024);
-    if ($size > $maxBytes) throw new SunsetUploadException($isVideo ? 'Vídeos maiores que 100 MB não são aceitos.' : ($isAudio ? 'Áudios maiores que 20 MB não são aceitos.' : 'Imagens maiores que 8 MB não são aceitas.'));
+    $isVideo = $kind === 'video'; $isAudio = $kind === 'audio'; $maxBytes = $isVideo ? 100 * 1024 * 1024 : ($isAudio ? 20 * 1024 * 1024 : 15 * 1024 * 1024);
+    if ($size > $maxBytes) throw new SunsetUploadException($isVideo ? 'Vídeos maiores que 100 MB não são aceitos.' : ($isAudio ? 'Áudios maiores que 20 MB não são aceitos.' : 'Imagens maiores que 15 MB não são aceitas.'));
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
     $extensions = $isVideo ? ['video/mp4'=>'mp4','application/mp4'=>'mp4'] : ($isAudio ? ['audio/mpeg'=>'mp3','audio/mp3'=>'mp3','audio/mp4'=>'m4a','audio/x-m4a'=>'m4a','audio/wav'=>'wav','audio/x-wav'=>'wav','audio/ogg'=>'ogg','application/ogg'=>'ogg','audio/webm'=>'webm','video/webm'=>'webm'] : ['image/jpeg'=>'jpg','image/png'=>'png','image/webp'=>'webp']);
     if (!isset($extensions[$mime])) throw new SunsetUploadException($isVideo ? 'Envie um vídeo no formato MP4.' : ($isAudio ? 'Envie um áudio MP3, M4A, WAV, OGG ou WebM.' : 'Envie uma imagem JPG, PNG ou WebP.'));

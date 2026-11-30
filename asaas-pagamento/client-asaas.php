@@ -13,6 +13,7 @@ if (!in_array(strlen($cpfCnpj), [11, 14], true)) {
 }
 
 try {
+    asaasGarantirSchema(afdeDb());
     $st = afdeDb()->prepare('SELECT nome, email, telefone FROM usuarios WHERE id = ? LIMIT 1');
     $st->execute([$usuarioId]);
     $usuario = $st->fetch();
@@ -24,7 +25,7 @@ try {
         (string) $usuario['nome'],
         (string) $usuario['email'],
         $cpfCnpj,
-        $usuario['telefone'] !== null ? (string) $usuario['telefone'] : null
+        $usuario['telefone'] !== null ?  (string) $usuario['telefone'] : null
     );
     responderJson(200, ['ok' => true, 'customerId' => $customerId]);
 } catch (Throwable $e) {

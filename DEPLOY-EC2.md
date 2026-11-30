@@ -62,8 +62,8 @@ Limite de upload da comunidade (vídeos até 100 MB): edite o `php.ini` do Apach
 (`ls /etc/php/*/apache2/php.ini`) e ajuste:
 
 ```ini
-upload_max_filesize = 100M
-post_max_size = 128M
+upload_max_filesize = 128M
+post_max_size = 256M
 ```
 
 ---
